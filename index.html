@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#faf8ff" />
+  <meta name="description" content="NABIL AI — ruang ngobrol, hiburan, dan teman santai khusus untuk Aliva. Dibuat atas perintah Nabil." />
+  <title>NABIL for Aliva — teman ngobrol Aliva</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark photo-logo"><img src="/logo-nabil.png" alt="Logo NABIL" /></div>
+        <div class="brand-copy">
+          <div class="brand-name">NABIL<span>AI</span></div>
+          <div class="brand-subtitle">A LITTLE SPACE FOR ALIVA</div>
+        </div>
+        <button class="icon-button sidebar-close" id="closeSidebar" aria-label="Tutup menu">×</button>
+      </div>
+
+      <button class="new-chat-button" id="newChatButton">
+        <span class="plus-icon">＋</span>
+        <span>Obrolan baru</span>
+      </button>
+
+      <div class="history-heading">OBROLAN TERAKHIR</div>
+      <div class="conversation-list" id="conversationList">
+        <div class="empty-history">Belum ada obrolan. Mulai kapan saja, Aliva.</div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <div class="note-sparkle">✦</div>
+          <div>
+            <strong>Hari berat? Rehat dulu di sini.</strong>
+            <span>Cerita, ketawa, atau main bareng NABIL.</span>
+          </div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-avatar photo-logo small"><img src="/logo-nabil.png" alt="Logo NABIL" /></div>
+          <div class="profile-copy"><strong>NABIL</strong><span>Teman ngobrol Aliva</span></div>
+          <span class="online-dot" title="Aplikasi aktif"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" id="openSidebar" aria-label="Buka menu">☰</button>
+          <div class="mobile-brand"><span class="mobile-brand-mark photo-logo small"><img src="/logo-nabil.png" alt="Logo NABIL" /></span> NABIL<span>AI</span></div>
+          <div class="breadcrumb"><span>Workspace</span><i>/</i><strong id="topbarTitle">Ruang Aliva</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="connection-status" id="connectionStatus"><span class="status-dot"></span><span>Memeriksa NABIL...</span></div>
+          <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema" title="Ganti tema">☾</button>
+        </div>
+      </header>
+
+      <section class="chat-stage" id="chatStage">
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-orbit">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="welcome-logo photo-logo large"><img src="/logo-nabil.png" alt="Logo NABIL" /><span class="logo-sparkle">✦</span></div>
+          </div>
+          <div class="eyebrow"><span></span> RUANG SANTAI KHUSUS ALIVA</div>
+          <h1>Hai, Aliva.<br /><em>Mau ngapain hari ini?</em></h1>
+          <p class="welcome-description">Mau cerita, cari hiburan, main sesuatu, atau sekadar ngobrol?<br class="desktop-break" /> Aku di sini buat nemenin. Ini semua atas perintah Nabil. ♡</p>
+
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="Aliva lagi ingin cerita dan didengarkan. Sambut dengan hangat dan santai. Jangan buru-buru memberi solusi atau memaksa dia berpikir positif. Tanyakan satu hal ringan agar dia nyaman bercerita.">
+              <span class="suggestion-icon icon-pink">♡</span><span><strong>Aku mau cerita</strong><small>Dengerin dulu, jangan menghakimi</small></span><span class="card-arrow">↗</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Hibur Aliva dengan satu lelucon receh atau humor absurd yang ringan dan tidak menyakiti siapa pun. Jangan jelaskan leluconnya.">
+              <span class="suggestion-icon icon-peach">☺</span><span><strong>Bikin aku ketawa</strong><small>Jokes receh atau absurd</small></span><span class="card-arrow">↗</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Ajak Aliva main mini game singkat di chat. Pilih permainan ringan seperti tebak-tebakan, would you rather, tebak emoji, atau sambung kata. Mulai dengan satu pertanyaan saja dan tunggu jawabannya.">
+              <span class="suggestion-icon icon-lilac">✿</span><span><strong>Main sebentar</strong><small>Tebak-tebakan dan mini game</small></span><span class="card-arrow">↗</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Ceritakan satu fakta unik yang benar-benar menarik atau cerita pendek lucu untuk mengalihkan pikiran Aliva. Pakai bahasa santai dan tidak kepanjangan.">
+              <span class="suggestion-icon icon-rose">✦</span><span><strong>Alihkan pikiranku</strong><small>Fakta unik atau cerita lucu</small></span><span class="card-arrow">↗</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Aliva butuh sedikit semangat. Berikan dukungan yang hangat, realistis, spesifik terhadap konteks yang dia berikan, dan tidak terdengar seperti kutipan motivasi generik. Jika konteks belum ada, cukup beri satu kalimat sederhana lalu tanyakan apa yang sedang dia hadapi.">
+              <span class="suggestion-icon icon-lilac">☀</span><span><strong>Butuh semangat</strong><small>Dukungan tanpa menggurui</small></span><span class="card-arrow">↗</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Buat satu pesan pendek dan hangat sebagai titipan dari Nabil untuk Aliva. Jangan mengarang kenangan, janji, atau detail hubungan. Buat terdengar sederhana dan tulus, lalu akhiri dengan '— atas perintah Nabil'.">
+              <span class="suggestion-icon icon-rose">♡</span><span><strong>Pesan dari Nabil</strong><small>Ada titipan kecil buatmu</small></span><span class="card-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Cerita aja, Aliva. Aku dengerin..." aria-label="Tulis pesan untuk NABIL" maxlength="6000"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-hint"><span class="hint-sparkle">✦</span> Riwayat di browser ini · Gombalan natural · Atas perintah Nabil.</div>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Kirim pesan"><span>Kirim</span><span class="send-arrow">↑</span></button>
+          </div>
+        </form>
+        <div class="footer-caption">Tempat kecil untuk cerita dan senyum <span>♥</span> dibuat atas perintah Nabil</div>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
