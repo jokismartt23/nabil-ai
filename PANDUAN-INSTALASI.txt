@@ -1,0 +1,36 @@
+PANDUAN INSTALASI NABIL AI (WINDOWS)
+===================================
+
+MENJALANKAN DI KOMPUTER SENDIRI
+1. Install Node.js versi 20 atau lebih baru dari https://nodejs.org/
+2. Ekstrak file nabil-ai-vercel-ready.zip.
+3. Buka folder nabil-ai.
+4. Jalankan start-nabil.bat.
+5. Saat pertama kali dijalankan, file .env dibuat otomatis.
+6. Buka file .env menggunakan Notepad.
+7. Isi GEMINI_API_KEY dengan API Key dari https://aistudio.google.com/apikey.
+8. Simpan file .env.
+9. Jalankan kembali start-nabil.bat.
+10. Buka http://localhost:3000 jika browser tidak terbuka otomatis.
+
+UPLOAD KE INTERNET / VERCEL
+Lihat file PANDUAN-DEPLOY-VERCEL.md untuk langkah lengkap mengunggah source code ke GitHub, menghubungkan Vercel, mengatur API Key, dan melakukan deployment.
+
+CATATAN KEAMANAN
+- Jangan mengirim API Key lewat chat.
+- Jangan membagikan file .env.
+- Jangan mengunggah file .env ke GitHub.
+- API Key disimpan di server, bukan di halaman browser.
+
+CATATAN RIWAYAT DAN PRIVASI
+- NABIL tidak meminta login dan tidak memakai database.
+- Riwayat percakapan tersimpan di browser/perangkat yang digunakan.
+- Riwayat tidak tersinkron antarperangkat dan dapat hilang jika data situs dihapus.
+- Pesan dikirim ke layanan Gemini untuk menghasilkan jawaban. Hindari memasukkan data sensitif.
+
+CATATAN BIAYA
+Gemini API menyediakan Free Tier untuk model tertentu, dengan kuota dan batas penggunaan. Pastikan model tersedia di project Google AI Studio Anda. Penggunaan dapat berhenti sementara ketika kuota tercapai. Paket gratis Vercel juga memiliki batas penggunaan.
+
+MODEL DEFAULT
+GEMINI_MODEL=gemini-3.8-flash
+Jika model ini tidak tersedia untuk project Anda, pilih model yang tersedia di Google AI Studio lalu ubah nilai GEMINI_MODEL pada .env atau Environment Variables Vercel.

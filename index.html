@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff4f9" />
+  <meta name="description" content="NABIL AI — asisten AI pribadi dengan tampilan soft pink." />
+  <title>NABIL AI — Your Personal AI</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="brand-mark">N</div>
+        <div class="brand-copy">
+          <div class="brand-name">NABIL<span>AI</span></div>
+          <div class="brand-subtitle">YOUR PERSONAL AI</div>
+        </div>
+        <button class="icon-button sidebar-close" id="closeSidebar" aria-label="Tutup menu">×</button>
+      </div>
+
+      <button class="new-chat-button" id="newChatButton">
+        <span class="plus-icon">＋</span>
+        <span>New chat</span>
+      </button>
+
+      <div class="history-heading">RECENT CONVERSATIONS</div>
+      <div class="conversation-list" id="conversationList">
+        <div class="empty-history">Percakapan baru Anda akan muncul di sini.</div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <div class="note-sparkle">✦</div>
+          <div>
+            <strong>Little steps, big ideas.</strong>
+            <span>Let's make something wonderful.</span>
+          </div>
+        </div>
+        <div class="profile-row">
+          <div class="profile-avatar">N</div>
+          <div class="profile-copy"><strong>NABIL AI</strong><span>Personal assistant</span></div>
+          <span class="online-dot" title="Aplikasi aktif"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" id="openSidebar" aria-label="Buka menu">☰</button>
+          <div class="mobile-brand"><span class="mobile-brand-mark">N</span> NABIL<span>AI</span></div>
+          <div class="breadcrumb"><span>Workspace</span><i>/</i><strong id="topbarTitle">New conversation</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="connection-status" id="connectionStatus"><span class="status-dot"></span><span>Checking AI...</span></div>
+          <button class="theme-toggle" id="themeToggle" aria-label="Ganti tema" title="Ganti tema">☾</button>
+        </div>
+      </header>
+
+      <section class="chat-stage" id="chatStage">
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-orbit">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="welcome-logo">N<span class="logo-sparkle">✦</span></div>
+          </div>
+          <div class="eyebrow"><span></span> YOUR PERSONAL AI COMPANION</div>
+          <h1>Halo, ada yang bisa<br /><em>NABIL</em> bantu hari ini?</h1>
+          <p class="welcome-description">Tempat untuk bertanya, menemukan ide, belajar hal baru,<br class="desktop-break" /> dan menyelesaikan berbagai hal bersama.</p>
+
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="Bantu saya membuat rencana kegiatan yang produktif hari ini.">
+              <span class="suggestion-icon icon-pink">✧</span><span><strong>Plan my day</strong><small>Buat hari lebih terarah</small></span><span class="card-arrow">↗</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Jelaskan topik yang sulit dengan bahasa sederhana dan berikan contohnya.">
+              <span class="suggestion-icon icon-peach">⌘</span><span><strong>Learn something</strong><small>Pahami hal baru dengan mudah</small></span><span class="card-arrow">↗</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Bantu saya mengembangkan ide kreatif untuk sebuah proyek.">
+              <span class="suggestion-icon icon-lilac">✿</span><span><strong>Explore ideas</strong><small>Kembangkan ide kreatif</small></span><span class="card-arrow">↗</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Bantu saya menulis sesuatu dengan bahasa yang rapi, natural, dan menarik.">
+              <span class="suggestion-icon icon-rose">✎</span><span><strong>Write with me</strong><small>Susun tulisan lebih baik</small></span><span class="card-arrow">↗</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="messageInput" rows="1" placeholder="Message NABIL..." aria-label="Tulis pesan untuk NABIL" maxlength="6000"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-hint"><span class="hint-sparkle">✦</span> Riwayat tersimpan di browser ini · Pesan diproses Gemini · Hindari data sensitif.</div>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Kirim pesan"><span>Send</span><span class="send-arrow">↑</span></button>
+          </div>
+        </form>
+        <div class="footer-caption">Made with care <span>♥</span> NABIL AI · Tanpa login</div>
+      </footer>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
