@@ -72,6 +72,9 @@ Jika Anda mengubah Environment Variables setelah deploy, lakukan redeploy agar d
 
 ## F. Jika terjadi kendala
 
+Jika Anda menggunakan paket source code revisi, route halaman utama sudah diarahkan ke `/index.html`, dan parameter `temperature` yang tidak kompatibel dengan Gemini 3.8 Flash sudah dihapus. Upload perubahan ini ke repository lalu tunggu Vercel membuat deployment baru.
+
+
 - `configured: false`: periksa nama variable harus tepat `GEMINI_API_KEY`, lalu redeploy.
 - `401`: API key tidak valid atau model tidak tersedia untuk project tersebut.
 - `429`: kuota atau rate limit Gemini tercapai. Tunggu reset kuota dan cek AI Studio.

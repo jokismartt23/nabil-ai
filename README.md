@@ -66,3 +66,8 @@ Vercel mengenali `server.js` sebagai entry point Express. Di Vercel, Express die
 - Kuota Gemini Free Tier terbatas dan dapat berubah. Jangan mengaktifkan billing jika targetnya tetap Rp0; periksa kuota dan kebijakan terbaru di Google AI Studio.
 - Free Tier Gemini memiliki ketentuan pemrosesan data yang berbeda dari Paid Tier. Periksa kebijakan Google sebelum menggunakan data sensitif.
 - Paket gratis Vercel dan Gemini memiliki batas pemakaian. Akses publik tidak berarti kapasitas tanpa batas.
+
+
+## Catatan revisi deployment Vercel
+- Route `/` mengarahkan pengunjung ke `/index.html` agar halaman utama tampil pada deployment Express Vercel.
+- Parameter `temperature` dihapus dari konfigurasi Gemini 3.8 Flash karena model ini tidak mendukung parameter tersebut.

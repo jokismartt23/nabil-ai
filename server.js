@@ -30,11 +30,17 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use(express.json({ limit: '128kb' }));
 
-// Vercel menyajikan isi folder /public sebagai static assets.
-// Middleware ini hanya dipakai ketika aplikasi dijalankan secara lokal.
+// Vercel menyajikan isi folder /public sebagai static assets melalui CDN.
+// Secara lokal, Express menyajikan folder yang sama secara langsung.
 if (!IS_VERCEL) {
   app.use(express.static(path.join(__dirname, 'public')));
 }
+
+// Pada deployment Express di Vercel, request '/' masuk ke Express Function.
+// Arahkan ke file index.html yang disajikan dari folder public oleh Vercel CDN.
+app.get('/', (_req, res) => {
+  res.redirect(302, '/index.html');
+});
 
 const chatLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -99,7 +105,6 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
       contents: messages,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
-        temperature: 0.7,
         maxOutputTokens: 1024
       }
     });
@@ -113,8 +118,11 @@ app.post('/api/chat', chatLimiter, async (req, res) => {
   } catch (error) {
     console.error('Gemini API error:', error?.message || error);
     const message = String(error?.message || 'Unknown error');
-    if (/api key|permission|unauthenticated|invalid argument/i.test(message)) {
-      return res.status(401).json({ error: 'API Key tidak valid atau belum memiliki akses ke model ini. Periksa Environment Variables dan pilihan model.' });
+    if (/api key|permission|unauthenticated|invalid api key/i.test(message)) {
+      return res.status(401).json({ error: 'API Key tidak valid atau belum memiliki akses ke Gemini API. Periksa Environment Variables.' });
+    }
+    if (/invalid argument|unsupported parameter|not supported/i.test(message)) {
+      return res.status(400).json({ error: 'Konfigurasi permintaan Gemini tidak sesuai dengan model yang dipilih. Periksa GEMINI_MODEL dan konfigurasi server.' });
     }
     if (/quota|rate limit|resource exhausted/i.test(message)) {
       return res.status(429).json({ error: 'Kuota atau batas penggunaan Gemini sedang tercapai. Coba lagi nanti.' });
